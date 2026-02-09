@@ -31,6 +31,9 @@ let li = 0;
 // Player instance (tile-based).
 let player;
 
+// Obstacle circles placed around maze
+let obstacles = [];
+
 function preload() {
   // Ensure level data is ready before setup runs.
   levelsData = loadJSON("levels.json");
@@ -59,6 +62,13 @@ function draw() {
 
   // Draw current level then player on top.
   levels[li].draw();
+
+  fill(255, 0, 0);
+  noStroke();
+  for (let o of obstacles) {
+    circle(o.c * TS + TS / 2, o.r * TS + TS / 2, TS * 0.7);
+  }
+
   player.draw();
 
   drawHUD();
