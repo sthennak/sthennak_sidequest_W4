@@ -6,13 +6,13 @@ GBDA302 Week 4 Example 4: layable Maze (JSON + Level class + Player class)
 
 ## Authors
 
-Karen Cochrane and David Han
+Senuji Thennakoon, sthennak, 21091382
 
 ---
 
 ## Description
 
-Based on example 3, creates and positions the player using preloads and loadJSON files.
+Based on example 3, creates and positions the player using preloads and loadJSON files. The game allows players to navigat through the maze while avoiding obstacles and reaching to different levels.
 
 ---
 
@@ -30,16 +30,8 @@ It is intentionally light on "details" because those are moved into:
 - Level.js (grid + drawing + tile meaning)
 - Player.js (position + movement rules)
 
----
-
-## Assets
-
-N/A
-
----
-
 ## GenAI
 
-The code was written by Dr. Karen Cochrane and David Han but they used GenAI to write the comments.
+GenAI was used to help create and adjust code, understand where changes should be placed, and debug issues during development. I simplified and modified the general suggestions to match my understanding and assignment requirements.
 
 ---

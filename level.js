@@ -28,6 +28,8 @@ class Level {
 
     this.obstacles = this.findObstacles();
 
+    this.addBorderObstacles();
+
     // Optional: if you don't want the start tile to remain "special"
     // after you’ve used it to spawn the player, you can normalize it
     // to floor so it draws like floor and behaves like floor.
@@ -74,10 +76,6 @@ class Level {
   }
 
   isObstacle(r, c) {
-    return this.tileAt(r, c) === 4;
-  }
-
-  isObstacle(r, c) {
     for (let o of this.obstacles) {
       if (o.r === r && o.c === c) return true;
     }
@@ -116,6 +114,13 @@ class Level {
     return obs;
   }
 
+  // new: dynamically add circle obstacles around maze edges
+  addBorderObstacles() {
+    for (let c = 3; c < this.cols() - 2; c += 4) {
+      this.obstacles.push({ r: 3, c: c });
+    }
+  }
+
   // ----- Drawing -----
 
   draw() {
@@ -146,7 +151,7 @@ class Level {
     }
 
     noStroke();
-    fill(255, 0, 0);
+    fill(180, 80, 255);
     for (let o of this.obstacles) {
       circle(
         o.c * this.ts + this.ts / 2,
